@@ -121,3 +121,61 @@ void InitMaze(SDL_Window* window, SDL_Surface* screenSurface, SDL_Renderer* rend
                 pos.y = 32*salida_j;
                 SDL_BlitSurface(Salida,0,screenSurface,&pos);
 ```
+## Soles y lunas:
+![05bc863e-8111-4c55-a5b7-e7c3039db0ba](https://user-images.githubusercontent.com/99480966/169622321-d62b554e-00c8-4f68-9c5b-61aa9b2df7b4.jpg)
+![Salida](https://user-images.githubusercontent.com/99480966/169622331-628c00c5-0c11-425f-b2e9-57a632fb21e7.jpg)
+
+
+-Hay dos soles y dos lunas desperdigadas por el laberinto. Al pisar las lunas se cambia el sentido de las flechas para moverse de forma aleatoria simétricamente según el modelo de laberinto. Al tocar los soles se restablecen los controles originales.
+### Cambio de controles:
+-Esto se regula mediante un un if y una variable llamada inversión que dependiendo del laberinto puede tener números aleatorios o ser un 1 o un 0.
+```
+int inversion=0;
+                if(((t1_i==coordx)&&(t1_j==coordy))||((t2_i==coordx)&&(t2_j==coordy))||((t3_i==coordx)&&(t3_j==coordy)))
+                {
+                    inversion=1;
+                }
+                if(((t3_i==coordx)&&(t3_j==coordy))||((t4_i==coordx)&&(t4_j==coordy)))
+                {
+                    inversion=0;
+                }
+```
+## Quetzalcoatl:
+![a4cc505f-f5ed-4289-8bdc-57dce92f22f6](https://user-images.githubusercontent.com/99480966/169622637-f428ec37-046e-494c-b2e1-3edc475cabb6.jpg)
+
+-Hay dos caras del dios Quetzalcoatl en el laberinto. Estas permiten teletransportar al usuario cuando se pisan. No obstante cuando se pisan se desactiva la propiedad del teletransporte. la única forma de reactivarla es perder de vista al Quetzalcoatl, es decir, hay que dar un rodeo. Si solo hay movimiento vertical u horizontal el teletransporte permanece desactivado.
+
+-Esto se maneja con una variable auxiliar. Para que se mueva el personaje hay que darle un desfase de coordenadas que viene dado por:
+
+coord(f.x)=coord(o.x)+coord(t2.x)-coord(t1.x).
+
+coord(f.y)=coord(o.y)+coord(t2.y)-coord(t1.y).
+
+-Se cambia el personaje con su respectivo desfase.
+```
+                    if(tp1_i==coordx && tp1_j==coordy && teletransportar==1)
+                    {
+                        coordx=tp2_i;
+                        coordy=tp2_j;
+                        x_pos=x_pos+76*(tp1_i-tp2_i);
+                        y_pos=y_pos+96*(tp1_j-tp2_j);
+                        teletransportar=0;
+                    }
+                    if((coordx!=tp1_i && coordy!=tp1_j)&&(coordx!=tp2_i && coordy!=tp2_j))
+                    {
+                        teletransportar=1;
+                    }
+                    if(tp2_i==coordx && tp2_j==coordy && teletransportar==1)
+                    {
+                        coordx=tp1_i;
+                        coordy=tp1_j;
+                        x_pos=x_pos+76*(tp2_i-tp1_i);
+                        y_pos=y_pos+96*(tp2_j-tp1_j);
+                        teletransportar=0;
+                    }
+                    if((coordx!=tp1_i && coordy!=tp1_j)&&(coordx!=tp2_i && coordy!=tp2_j))
+                    {
+                        teletransportar=1;
+                    }
+```
+## Entrada y Salida:
