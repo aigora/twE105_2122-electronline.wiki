@@ -4,8 +4,10 @@
 
 -El laberinto se basa en una matriz aleatoria con valores de 1 o 0. Los 1 son muros y los 0 son espacios por lo que los tokens se han de generar en los espacios para no romper el laberinto teniendo así un valor también de 0 matricialmente. Se escanea la matriz del laberinto ya creada en busca de espacios y con dos bucles for anidados que van de 0 a altura y de 0 a anchura. Si se detecta un 0 se suma una unidad a un contador de espacios.
 
--Se generan varios valores aleatorios, uno para cada token. Estos valores van espaciados en intervalos de 20 en 20 para evitar superposiciones. Además no se pueden generar ni en el inicio ni en el final del laberinto.
-Escaneo y detección:
+-Se generan varios valores aleatorios, uno para cada token. Estos valores van espaciados en intervalos de 30 en 30 para evitar superposiciones. Además no se pueden generar ni en el inicio ni en el final del laberinto.
+
+-Si el contador de espacios alcanza los valores dados aleatoriamente para cada token se sacan las coordenadas del espacio que ha activado el valor y ahí se coloca el token. En caso de que el personaje pase por dichas coordenadas se activa el token.
+### Escaneo, detección y extracción de coordenadas:
 ```
     for(i = 1; i < alt; i++)
     {
@@ -56,9 +58,66 @@ Escaneo y detección:
         }
     }
 ```
--Si el contador de espacios alcanza los valores dados aleatoriamente para cada token se sacan las coordenadas del espacio que ha activado el valor y ahí se coloca el token. En caso de que el personaje pase por dichas coordenadas se activa el token.
+### Generación de valores aleatorios para las coordenadas:
+-Los tokens están fuera de los espacios de inicio y final del laberinto.
+```
+    srand(time(NULL));
 
-Los tokens están fuera de los espacios de inicio y final del laberinto.
+    T1= 1 + rand() % 31;
+    T2= 30 + rand() % 31;
 
+    T3= 60 + rand() % 31;
+    T4= 90 + rand() % 31;
 
+    TP1= 1 + rand() % 61;
+    TP2= 60 + rand() % 61;
+```
+### Cargado de imágenes:
+-La generación aleatoria del laberinto viene ligada a una función por lo que para poder extraer las coordenadas de los tokens y permitir que se activen hace falta tener varios output en la función. Por ello se han de usar punteros. Se puede hacer de varias maneras, mediante una estructura que contenga coordenada x e y o mediante varias variables tipo int. Cuando se obtienen las coordenadas tipo int de las coordenadas solo hace falta dar la orden de que si pasa el personaje se activen los token con un if.
 
+-Para que los tokens aparezcan se deben cargar las imagenes después de iniciar el video y la pantalla por lo que se han de declarar las superficies.
+```
+    SDL_Surface *camino = SDL_LoadBMP("Path.bmp"); //Cargamos tanto el sprite del camino como el del muro.
+    SDL_Surface *muro = SDL_LoadBMP("GenWall.bmp");
+    SDL_Surface *Inicio = SDL_LoadBMP("Inicio.bmp");
+    SDL_Surface *Salida = SDL_LoadBMP("Salida.bmp");
+    SDL_Surface *Token1 = SDL_LoadBMP("TK3.bmp");
+    SDL_Surface *Token2 = SDL_LoadBMP("TK3.bmp");
+    SDL_Surface *Token3 = SDL_LoadBMP("TK1.bmp");
+    SDL_Surface *Token4 = SDL_LoadBMP("TK1.bmp");
+    SDL_Surface *Teleportador1 = SDL_LoadBMP("TP.bmp");
+    SDL_Surface *Teleportador2 = SDL_LoadBMP("TP.bmp");
+...
+    int *sal_i,*sal_j,*Tk1_i,*Tk1_j,*Tk2_i,*Tk2_j,*Tk3_i,*Tk3_j,*Tk4_i,*Tk4_j,*TP1_i,*TP1_j,*TP2_i,*TP2_j;
+    int t1_i,t1_j,t2_i,t2_j,t3_i,t3_j,t4_i,t4_j,tp1_i,tp1_j,tp2_i,tp2_j;
+    int coordx=1,coordy=1;
+...
+void InitMaze(SDL_Window* window, SDL_Surface* screenSurface, SDL_Renderer* rend, int maze[N][N],int coordx,int coordy,int *sal_i,int *sal_j,int *Tk1_i,int *Tk1_j,int *Tk2_i,int *Tk2_j,int *Tk3_i,int *Tk3_j,int *Tk4_i,int *Tk4_j,int *TP1_i,int *TP1_j,int *TP2_i,int *TP2_j)
+...
+    int T1,T2,T3,T4,TP1,TP2,T1_i,T1_j,T2_i,T2_j,T3_i,T3_j,T4_i,T4_j,tp1_i,tp1_j,tp2_i,tp2_j;
+...
+                pos.x = 32*tp2_i;
+                pos.y = 32*tp2_j;
+                SDL_BlitSurface(Teleportador2,0,screenSurface,&pos);
+                pos.x = 32*tp1_i;
+                pos.y = 32*tp1_j;
+                SDL_BlitSurface(Teleportador1,0,screenSurface,&pos);
+                pos.x = 32*T4_i;
+                pos.y = 32*T4_j;
+                SDL_BlitSurface(Token4,0,screenSurface,&pos);
+                pos.x = 32*T3_i;
+                pos.y = 32*T3_j;
+                SDL_BlitSurface(Token3,0,screenSurface,&pos);
+                pos.x = 32*T2_i;
+                pos.y = 32*T2_j;
+                SDL_BlitSurface(Token2,0,screenSurface,&pos);
+                pos.x = 32*T1_i;
+                pos.y = 32*T1_j;
+                SDL_BlitSurface(Token1,0,screenSurface,&pos);
+                pos.x = 32;
+                pos.y = 32;
+                SDL_BlitSurface(Inicio,0,screenSurface,&pos);
+                pos.x = 32*salida_i;
+                pos.y = 32*salida_j;
+                SDL_BlitSurface(Salida,0,screenSurface,&pos);
+```
