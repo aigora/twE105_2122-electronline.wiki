@@ -1,4 +1,3 @@
-# Tokens:
 -Para no hacer tan simple y predecible el laberinto hemos añadido ciertas casillas que ofrecen cambios en el juego.
 ## Generación:
 
