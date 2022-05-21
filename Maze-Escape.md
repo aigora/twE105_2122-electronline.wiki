@@ -144,7 +144,7 @@ int inversion=0;
 ![a4cc505f-f5ed-4289-8bdc-57dce92f22f6](https://user-images.githubusercontent.com/99480966/169622637-f428ec37-046e-494c-b2e1-3edc475cabb6.jpg)
 
 -Hay dos caras del dios Quetzalcoatl en el laberinto. Estas permiten teletransportar al usuario cuando se pisan. No obstante cuando se pisan se desactiva la propiedad del teletransporte. la única forma de reactivarla es perder de vista al Quetzalcoatl, es decir, hay que dar un rodeo. Si solo hay movimiento vertical u horizontal el teletransporte permanece desactivado.
-
+### Teletransporte:
 -Esto se maneja con una variable auxiliar. Para que se mueva el personaje hay que darle un desfase de coordenadas que viene dado por:
 
 coord(f.x)=coord(o.x)+coord(t2.x)-coord(t1.x).
@@ -178,4 +178,37 @@ coord(f.y)=coord(o.y)+coord(t2.y)-coord(t1.y).
                         teletransportar=1;
                     }
 ```
-## Entrada y Salida:
+# Entrada y Salida:
+![d13af8b9-d808-41d8-b8f2-d048ad0e455d](https://user-images.githubusercontent.com/99480966/169625760-458e4e25-ede2-4e20-9ba8-a518e9f68349.jpg) 
+![End](https://user-images.githubusercontent.com/99480966/169625837-5a54c504-9d1f-412a-8cc9-aaa6ba4d7f5c.jpg)
+
+
+-El personaje empieza en el punto (0,0) en coordenadas del laberinto (1,1) que es donde se sitúa la entrada. La entrada siempre se genera ahí puesto que el laberinto parte del punto (1,1) de la matriz.
+
+-Mediante el contador de espacios previamente mencionado tomamos el espacio final para la salida y extraemos las coordenadas para el contacto con el personaje. Una vez se alcanza se da un evento que cierra el laberinto.
+```
+    for(i = 1; i < alt; i++)
+    {
+        for(j = 1; j < anch; j++)
+        {
+            if(maze[i][j]==0)
+            {
+              esp++;
+              salida_i=i;
+              salida_j=j;
+            }
+```
+La salida emplea una función en la que si se pasa por la salida se devuelve un 1, si no un 0. Al recibir un 1 se cierra el laberinto.
+```
+int salir(int coordx,int coordy,int sal_i,int sal_j)
+{
+if((coordx==sal_i)&&(coordy==sal_j))
+{
+    return 1;
+}
+else
+{
+    return 0;
+}
+}
+```
