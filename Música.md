@@ -109,5 +109,11 @@ void InitGame(int *stage,int pararaudio)
 
 ``` 
 
-### Observaciones:
+## Observaciones:
 -La musica se pausa, no se reinicia por lo que se continua desde donde se dejó al volver a activarla.
+### Musica:
+[Música en el laberinto](https://www.youtube.com/watch?v=WzQEbRAZJRE)
+
+[Musica en el menu](https://www.youtube.com/watch?v=5l6_Hi2MNVY)
+
+[Musica final](https://www.youtube.com/watch?v=RPpIaOYZA7M)
