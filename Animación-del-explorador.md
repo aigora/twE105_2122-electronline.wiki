@@ -1,0 +1,1 @@
+Empezamos cargando cada sprite en una textura que posteriormente pondremos en la pantalla mediante el renderer
