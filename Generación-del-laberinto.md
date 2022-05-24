@@ -1,0 +1,1 @@
+Para generar el laberinto
