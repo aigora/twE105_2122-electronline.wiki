@@ -147,6 +147,10 @@ void TSol(int coordx, int coordy, Tokenn Sol[2], int *inversion)
 void TP(int coordx, int coordy, Tokenn Teleport[2], int *teletransportar, int *x_pos, int *y_pos);
 ```
 ## Salida e ídolo:
+![End](https://user-images.githubusercontent.com/99480966/170565335-d453db38-f6f2-4e52-add0-5ebf46dd8a1c.jpg)
+![Treasure](https://user-images.githubusercontent.com/99480966/170565501-00caff9c-2127-4bc7-a011-96b969fd9f31.jpg)
+![Stolen](https://user-images.githubusercontent.com/99480966/170565574-da4317ee-0b3b-4ef4-9072-97683b7c32a5.jpg)
+
 -Como es obvio salida solo hay una y tiene identificador 0 en el laberinto.
 
 -Para la salida se ha de tener en cuenta que hay que coger primero el ídolo, en caso contrario no se permitirá el paso.
@@ -223,6 +227,8 @@ do{
     maze[r1][r2] = 5;
 ``` 
 ## Entrada:
+![d13af8b9-d808-41d8-b8f2-d048ad0e455d](https://user-images.githubusercontent.com/99480966/170565713-f73865c3-8e20-4b2a-abfa-355f91499a87.jpg)
+
 -La entrada viene exactamente en las mismas coordenadas que en las coordenadas iniciales del personaje y las coordenadas de generación inicial del 
 laberinto (desde donde se ramifica).
 
