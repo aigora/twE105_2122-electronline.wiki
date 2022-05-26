@@ -235,6 +235,7 @@ laberinto (desde donde se ramifica).
                 SDL_BlitSurface(Inicio,0,screenSurface,&pos);
 }
 ```
+### Animación del ídolo:
 -Para entender cómo funciona la animación del ídolo robado hay que hablar de la funcion InitMaze:
 ```
 void InitMaze(SDL_Window* window, SDL_Surface* screenSurface, SDL_Renderer* rend, int maze[N][N],int coordx,int coordy,Token Luna[2], Token Sol[2], Token Teleport[2], Token *Final, int alt, int anch, Token *Idolo)
